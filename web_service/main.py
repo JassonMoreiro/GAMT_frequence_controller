@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI, Request
 from fastapi.responses import HTMLResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
@@ -11,18 +13,22 @@ app = FastAPI()
 app.mount("/static", StaticFiles(directory="web_service/static"), name="static")
 templates = Jinja2Templates(directory="web_service/templates")
 
+QR_TARGET_URL = os.getenv("QR_TARGET_URL", "http://localhost:8001/?slide=form")
+
+
 @app.get("/", response_class=HTMLResponse)
 def homepage(request: Request):
     return templates.TemplateResponse("landing.html", {"request": request})
 
+
 @app.get("/qrcode", response_class=StreamingResponse)
 def gerar_qrcode():
-    url = "http://192.168.18.47/?slide=form"
-    img = qrcode.make(url)
+    img = qrcode.make(QR_TARGET_URL)
     buf = io.BytesIO()
     img.save(buf)
     buf.seek(0)
     return StreamingResponse(buf, media_type="image/png")
+
 
 @app.get("/formulario", response_class=HTMLResponse)
 def formulario(request: Request):
