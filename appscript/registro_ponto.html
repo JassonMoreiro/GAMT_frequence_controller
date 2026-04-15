@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arraia do GAMT - Registro de Ponto</title>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== CSS VARIABLES ===== */
+    :root {
+      --gamt-orange: #ff8c00;
+      --gamt-orange-dark: #e67a00;
+      --arrai-yellow: #fce656;
+      --arrai-yellow-glow: rgba(252, 230, 86, 0.6);
+      --card-bg: rgba(255, 255, 255, 0.12);
+      --card-border: rgba(255, 255, 255, 0.25);
+      --accent-red: #e74c3c;
+      --accent-green: #27ae60;
+      --neon-orange: rgba(255, 140, 0, 0.7);
+      --glass-blur: 18px;
+    }
+
+    /* ===== GLOBAL RESET & BASE ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      overflow: hidden;
+      background: #0a0a1a;
+      position: relative;
+    }
+
+    /* ===== ANIMATED GRADIENT BACKGROUND ===== */
+    body::before {
+      content: "";
+      position: fixed;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: conic-gradient(
+        from 0deg at 50% 50%,
+        #1a0a2e, #16213e, #0f3460, #533483,
+        #e94560, #ff8c00, #fce656, #27ae60,
+        #16213e, #1a0a2e
+      );
+      animation: rotateGradient 20s linear infinite;
+      z-index: 0;
+      filter: blur(80px) saturate(1.5);
+      opacity: 0.5;
+    }
+
+    @keyframes rotateGradient {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ===== STARFIELD LAYER ===== */
+    body::after {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background-image:
+        radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), transparent),
+        radial-gradient(1px 1px at 90px 40px, #fce656, transparent),
+        radial-gradient(1px 1px at 130px 80px, #fff, transparent),
+        radial-gradient(2px 2px at 160px 30px, rgba(255,140,0,0.6), transparent),
+        radial-gradient(1px 1px at 200px 60px, #fff, transparent),
+        radial-gradient(1px 1px at 60px 100px, rgba(252,230,86,0.7), transparent),
+        radial-gradient(1px 1px at 250px 20px, #fff, transparent);
+      background-size: 280px 120px;
+      animation: twinkle 4s ease-in-out infinite alternate;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    @keyframes twinkle {
+      0% { opacity: 0.4; }
+      50% { opacity: 0.8; }
+      100% { opacity: 0.5; }
+    }
+
+    /* ===== FLOATING FESTA JUNINA BANDEIRINHAS ===== */
+    .bandeirinhas {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .bandeirinha {
+      position: absolute;
+      width: 0;
+      height: 0;
+      border-left: 12px solid transparent;
+      border-right: 12px solid transparent;
+      border-top: 20px solid var(--color);
+      opacity: 0.6;
+      animation: floatUp var(--duration) var(--delay) linear infinite;
+      filter: drop-shadow(0 0 6px var(--color));
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(100vh) rotate(0deg) scale(0.5);
+        opacity: 0;
+      }
+      10% { opacity: 0.7; }
+      90% { opacity: 0.5; }
+      100% {
+        transform: translateY(-10vh) rotate(720deg) scale(1.2);
+        opacity: 0;
+      }
+    }
+
+    /* ===== LANTERN GLOW ORBS ===== */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(40px);
+      z-index: 1;
+      animation: orbFloat 8s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .orb-1 {
+      width: 200px; height: 200px;
+      background: radial-gradient(circle, rgba(255,140,0,0.4), transparent 70%);
+      top: 10%; left: 10%;
+      animation-delay: 0s;
+    }
+
+    .orb-2 {
+      width: 150px; height: 150px;
+      background: radial-gradient(circle, rgba(252,230,86,0.3), transparent 70%);
+      bottom: 15%; right: 10%;
+      animation-delay: -3s;
+    }
+
+    .orb-3 {
+      width: 180px; height: 180px;
+      background: radial-gradient(circle, rgba(233,69,96,0.3), transparent 70%);
+      top: 50%; left: 60%;
+      animation-delay: -5s;
+    }
+
+    @keyframes orbFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -20px) scale(1.1); }
+      66% { transform: translate(-20px, 15px) scale(0.9); }
+      100% { transform: translate(10px, -30px) scale(1.05); }
+    }
+
+    /* ===== MAIN CONTENT WRAPPER ===== */
+    .main-wrapper {
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* ===== LOGO ===== */
+    .logo-header {
+      margin-bottom: -10px;
+      text-align: center;
+      animation: logoFloat 3s ease-in-out infinite;
+    }
+
+    .logo-header img {
+      max-width: 220px;
+      height: auto;
+      filter: drop-shadow(0 6px 20px rgba(255,140,0,0.5));
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    .logo-header img:hover {
+      transform: scale(1.08) rotate(-2deg);
+      filter: drop-shadow(0 8px 30px rgba(255,140,0,0.8));
+    }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* ===== GLASSMORPHISM CARD ===== */
+    .card {
+      position: relative;
+      width: 90%;
+      max-width: 400px;
+      padding: 35px 30px;
+      border-radius: 24px;
+      text-align: center;
+      z-index: 10;
+
+      /* Glassmorphism */
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(var(--glass-blur));
+      -webkit-backdrop-filter: blur(var(--glass-blur));
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow:
+        0 8px 32px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        0 0 80px rgba(255, 140, 0, 0.08);
+
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 12px 40px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 0 100px rgba(255, 140, 0, 0.15);
+    }
+
+    /* Animated border shimmer */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -2px; left: -2px;
+      right: -2px; bottom: -2px;
+      border-radius: 26px;
+      background: linear-gradient(
+        45deg,
+        transparent 30%,
+        var(--arrai-yellow) 50%,
+        transparent 70%
+      );
+      background-size: 300% 300%;
+      animation: shimmerBorder 4s ease-in-out infinite;
+      z-index: -1;
+      opacity: 0.6;
+    }
+
+    @keyframes shimmerBorder {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Inner glow reflection */
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 50%;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.08) 0%,
+        transparent 100%
+      );
+      border-radius: 24px 24px 0 0;
+      pointer-events: none;
+    }
+
+    /* ===== TITLE ===== */
+    h1 {
+      font-family: 'Fredoka One', cursive;
+      color: var(--arrai-yellow);
+      margin: 10px 0 0 0;
+      font-size: 1.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow:
+        0 0 10px rgba(252, 230, 86, 0.5),
+        0 0 30px rgba(252, 230, 86, 0.3),
+        0 2px 4px rgba(0, 0, 0, 0.3);
+      animation: glowPulse 2s ease-in-out infinite alternate;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes glowPulse {
+      from {
+        text-shadow:
+          0 0 10px rgba(252, 230, 86, 0.5),
+          0 0 30px rgba(252, 230, 86, 0.3),
+          0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+      to {
+        text-shadow:
+          0 0 20px rgba(252, 230, 86, 0.8),
+          0 0 50px rgba(252, 230, 86, 0.4),
+          0 0 80px rgba(255, 140, 0, 0.2),
+          0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    /* ===== NEON CLOCK ===== */
+    .clock {
+      font-size: 3rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 12px 0;
+      text-shadow:
+        0 0 7px rgba(255, 255, 255, 0.9),
+        0 0 20px var(--neon-orange),
+        0 0 40px var(--neon-orange),
+        0 0 60px rgba(255, 140, 0, 0.4);
+      animation: clockPulse 1s ease-in-out infinite;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 3px;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes clockPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.92; }
+    }
+
+    /* ===== INPUT GROUP ===== */
+    .input-group {
+      margin-bottom: 20px;
+      text-align: left;
+      position: relative;
+      z-index: 1;
+    }
+
+    label {
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      display: block;
+      margin-bottom: 8px;
+      transition: color 0.3s ease;
+    }
+
+    input[type="tel"] {
+      width: 100%;
+      padding: 16px 20px;
+      border: 2px solid rgba(255, 255, 255, 0.15);
+      border-radius: 14px;
+      font-size: 1.3rem;
+      text-align: center;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      outline: none;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      letter-spacing: 2px;
+    }
+
+    input[type="tel"]::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    input[type="tel"]:focus {
+      border-color: var(--arrai-yellow);
+      background: rgba(255, 255, 255, 0.12);
+      box-shadow:
+        0 0 15px rgba(252, 230, 86, 0.3),
+        0 0 30px rgba(252, 230, 86, 0.1),
+        inset 0 0 15px rgba(252, 230, 86, 0.05);
+      transform: scale(1.02);
+    }
+
+    input[type="tel"]:focus + .input-line {
+      width: 100%;
+    }
+
+    .input-line {
+      display: block;
+      height: 2px;
+      width: 0;
+      background: linear-gradient(90deg, transparent, var(--arrai-yellow), transparent);
+      margin: 4px auto 0;
+      border-radius: 2px;
+      transition: width 0.5s ease;
+    }
+
+    /* ===== ANIMATED BUTTON ===== */
+    .btn {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, var(--gamt-orange), #ff6b35, var(--gamt-orange));
+      background-size: 200% 200%;
+      color: white;
+      border: none;
+      border-radius: 14px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      position: relative;
+      overflow: hidden;
+      z-index: 1;
+      transition: all 0.3s ease;
+      box-shadow:
+        0 4px 15px rgba(255, 140, 0, 0.4),
+        0 0 30px rgba(255, 140, 0, 0.1);
+      animation: btnGradient 3s ease infinite;
+    }
+
+    @keyframes btnGradient {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 8px 25px rgba(255, 140, 0, 0.6),
+        0 0 50px rgba(255, 140, 0, 0.2);
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+      box-shadow: 0 2px 10px rgba(255, 140, 0, 0.4);
+    }
+
+    /* Ripple effect on button */
+    .btn::after {
+      content: "";
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 0; height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s ease, height 0.6s ease, opacity 0.6s ease;
+      opacity: 0;
+    }
+
+    .btn:active::after {
+      width: 400px; height: 400px;
+      opacity: 0;
+      transition: 0s;
+    }
+
+    /* Shine sweep on button */
+    .btn::before {
+      content: "";
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%; height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2),
+        transparent
+      );
+      transform: skewX(-20deg);
+      animation: btnShine 3s ease-in-out infinite;
+    }
+
+    @keyframes btnShine {
+      0% { left: -100%; }
+      50% { left: 150%; }
+      100% { left: 150%; }
+    }
+
+    /* ===== CADASTRO LINK ===== */
+    .link-cadastro {
+      display: inline-block;
+      margin-top: 18px;
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.5);
+      text-decoration: none;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+      transition: all 0.3s ease;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .link-cadastro::after {
+      content: "";
+      position: absolute;
+      bottom: -2px; left: 0;
+      width: 0; height: 1px;
+      background: var(--arrai-yellow);
+      transition: width 0.4s ease;
+    }
+
+    .link-cadastro:hover {
+      color: var(--arrai-yellow);
+    }
+
+    .link-cadastro:hover::after {
+      width: 100%;
+    }
+
+    /* ===== CADASTRO AREA ===== */
+    #area-cadastro {
+      display: none;
+      margin-top: 18px;
+      padding-top: 15px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative;
+      z-index: 1;
+      animation: slideDown 0.5s ease-out;
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-15px);
+        max-height: 0;
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+        max-height: 300px;
+      }
+    }
+
+    #area-cadastro p {
+      font-size: 0.7rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .qr-image {
+      width: 150px;
+      height: 150px;
+      border: 2px solid rgba(252, 230, 86, 0.4);
+      border-radius: 16px;
+      margin-top: 5px;
+      transition: all 0.4s ease;
+      box-shadow: 0 0 20px rgba(252, 230, 86, 0.1);
+    }
+
+    .qr-image:hover {
+      transform: scale(1.05) rotate(2deg);
+      border-color: var(--arrai-yellow);
+      box-shadow: 0 0 40px rgba(252, 230, 86, 0.3);
+    }
+
+    /* ===== STATUS MESSAGES ===== */
+    #status {
+      margin-top: 18px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      display: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      position: relative;
+      z-index: 1;
+      animation: statusSlideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    @keyframes statusSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .success {
+      background: rgba(39, 174, 96, 0.2);
+      color: #6dd5a0;
+      border: 1px solid rgba(39, 174, 96, 0.3);
+      box-shadow: 0 0 20px rgba(39, 174, 96, 0.1);
+    }
+
+    .error {
+      background: rgba(231, 76, 60, 0.2);
+      color: #f1948a;
+      border: 1px solid rgba(231, 76, 60, 0.3);
+      box-shadow: 0 0 20px rgba(231, 76, 60, 0.1);
+    }
+
+    /* ===== LOADER ===== */
+    .loader {
+      display: none;
+      width: 26px; height: 26px;
+      border: 3px solid rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55) infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ===== CONFETTI ON SUCCESS ===== */
+    .confetti-container {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 100;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -20px;
+      width: 10px;
+      height: 10px;
+      opacity: 0;
+      animation: confettiFall 3s ease-in forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        opacity: 1;
+        transform: translateY(0) rotateZ(0deg) scale(1);
+      }
+      75% { opacity: 1; }
+      100% {
+        opacity: 0;
+        transform: translateY(100vh) rotateZ(720deg) scale(0.3);
+      }
+    }
+
+    /* ===== DECORATIVE SEPARATOR LINE ===== */
+    .separator {
+      width: 60px;
+      height: 3px;
+      margin: 5px auto 10px;
+      border-radius: 3px;
+      background: linear-gradient(90deg, transparent, var(--arrai-yellow), transparent);
+      animation: separatorGlow 2s ease-in-out infinite alternate;
+      position: relative;
+      z-index: 1;
+    }
+
+    @keyframes separatorGlow {
+      from { opacity: 0.5; width: 60px; }
+      to { opacity: 1; width: 80px; }
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 420px) {
+      .card { padding: 25px 20px; }
+      h1 { font-size: 1.5rem; }
+      .clock { font-size: 2.4rem; }
+    }
+
+    /* ===== SCROLLBAR CUSTOM ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 140, 0, 0.4);
+      border-radius: 3px;
+    }
+
+    /* ===== SELECTION HIGHLIGHT ===== */
+    ::selection {
+      background: rgba(255, 140, 0, 0.4);
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating glow orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Bandeirinhas de festa junina flutuantes -->
+  <div class="bandeirinhas" id="bandeirinhas"></div>
+
+  <!-- Confetti container (populated on success via JS) -->
+  <div class="confetti-container" id="confetti"></div>
+
+  <div class="main-wrapper">
+    <div class="logo-header">
+      <img src="https://lh3.googleusercontent.com/d/109Ff6Nofkvnt6-OS2EemG8wqCk51nXmw" alt="Logo GAMT">
+    </div>
+
+    <div class="card">
+      <h1>Registro de Ponto</h1>
+      <div class="separator"></div>
+
+      <div class="clock" id="relogio">00:00:00</div>
+
+      <div class="input-group">
+        <label>Preencha seu CPF</label>
+        <input type="tel" id="cpf" placeholder="000.000.000-00" maxlength="11" autocomplete="off">
+        <span class="input-line"></span>
+      </div>
+
+      <button id="btn" class="btn" onclick="registrar()">
+        <span id="btnText">REGISTRAR</span>
+        <div id="loader" class="loader"></div>
+      </button>
+
+      <div class="link-cadastro" onclick="toggleCadastro()">Para Cadastro, Clique aqui</div>
+
+      <div id="area-cadastro">
+        <p>Escaneie para se cadastrar:</p>
+        <img src="https://lh3.googleusercontent.com/d/1wD1w9V9hxs6Lf9kWelc-jI_UkOcKy33g" class="qr-image" alt="QR Code">
+      </div>
+
+      <div id="status"></div>
+    </div>
+  </div>
+
+  <script>
+    // ===== CLOCK =====
+    function updateClock() {
+      var now = new Date();
+      document.getElementById('relogio').innerText = now.toLocaleTimeString('pt-BR');
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    // ===== BANDEIRINHAS GENERATOR =====
+    (function createBandeirinhas() {
+      var container = document.getElementById('bandeirinhas');
+      var colors = ['#ff8c00', '#fce656', '#e94560', '#27ae60', '#3498db', '#9b59b6', '#e74c3c', '#1abc9c'];
+      for (var i = 0; i < 20; i++) {
+        var el = document.createElement('div');
+        el.className = 'bandeirinha';
+        el.style.setProperty('--color', colors[i % colors.length]);
+        el.style.setProperty('--duration', (8 + Math.random() * 12) + 's');
+        el.style.setProperty('--delay', (Math.random() * 10) + 's');
+        el.style.left = (Math.random() * 100) + '%';
+        container.appendChild(el);
+      }
+    })();
+
+    // ===== TOGGLE CADASTRO =====
+    function toggleCadastro() {
+      var area = document.getElementById('area-cadastro');
+      if (area.style.display === 'block') {
+        area.style.display = 'none';
+      } else {
+        area.style.display = 'block';
+        area.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // ===== CONFETTI BURST =====
+    function launchConfetti() {
+      var container = document.getElementById('confetti');
+      container.innerHTML = '';
+      var colors = ['#ff8c00', '#fce656', '#e94560', '#27ae60', '#3498db', '#fff', '#9b59b6'];
+      for (var i = 0; i < 60; i++) {
+        var piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = (Math.random() * 100) + '%';
+        piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+        piece.style.animationDelay = (Math.random() * 0.8) + 's';
+        piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+        piece.style.width = (6 + Math.random() * 8) + 'px';
+        piece.style.height = (6 + Math.random() * 8) + 'px';
+        piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        piece.style.transform = 'rotate(' + (Math.random() * 360) + 'deg)';
+        container.appendChild(piece);
+      }
+      setTimeout(function() { container.innerHTML = ''; }, 4000);
+    }
+
+    // ===== REGISTRAR PONTO =====
+    function registrar() {
+      var cpfInput = document.getElementById('cpf');
+      var cpf = cpfInput.value.replace(/\D/g, '');
+      var status = document.getElementById('status');
+
+      if (cpf.length < 11) {
+        status.className = 'error';
+        status.innerText = 'CPF invalido!';
+        status.style.display = 'block';
+        status.style.animation = 'none';
+        setTimeout(function() { status.style.animation = 'statusSlideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)'; }, 10);
+        return;
+      }
+
+      document.getElementById('btnText').style.display = 'none';
+      document.getElementById('loader').style.display = 'block';
+      status.style.display = 'none';
+
+      google.script.run
+        .withSuccessHandler(function(res) {
+          document.getElementById('btnText').style.display = 'block';
+          document.getElementById('loader').style.display = 'none';
+          status.style.display = 'block';
+          status.style.animation = 'none';
+          setTimeout(function() { status.style.animation = 'statusSlideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)'; }, 10);
+
+          if (res.sucesso) {
+            status.className = 'success';
+            status.innerHTML = res.mensagemPersonalizada + '<br>Horario: ' + res.hora;
+            document.getElementById('cpf').value = '';
+            launchConfetti();
+          } else {
+            status.className = 'error';
+            status.innerText = res.mensagem;
+          }
+        })
+        .registrarPonto({ id: cpf });
+    }
+
+    // ===== CPF MASK (numbers only) =====
+    document.getElementById('cpf').addEventListener('input', function() {
+      this.value = this.value.replace(/\D/g, '').substring(0, 11);
+    });
+  </script>
+</body>
+</html>
