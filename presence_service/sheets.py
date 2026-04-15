@@ -46,8 +46,16 @@ def registrar_presenca(data):
     if (agora - ultima_atualizacao) > timedelta(minutes=1):
         carregar_cache()
 
-    cpf = data["cpf"]
-    horario = data["horario"]
+    cpf = data.get("cpf")
+    horario = data.get("horario")
+
+    if not cpf or not horario:
+        return {
+            "erro": True,
+            "status": 400,
+            "mensagem": "Campos 'cpf' e 'horario' são obrigatórios.",
+        }
+
     data_hoje = agora.strftime("%d/%m/%Y")
     chave = (cpf, data_hoje)
 
@@ -58,15 +66,26 @@ def registrar_presenca(data):
 
     # Evita duplicação de horário
     if horario in horarios:
-        return "Este horário já foi registrado."
+        return {
+            "erro": True,
+            "status": 409,
+            "mensagem": "Este horário já foi registrado.",
+        }
 
     for i in range(4):
         if horarios[i] is None:
             horarios[i] = horario
             break
     else:
-        return "Limite de horários atingido para hoje."
+        return {
+            "erro": True,
+            "status": 409,
+            "mensagem": "Limite de horários atingido para hoje.",
+        }
 
-    # Salva no Excel apenas a cada minuto
     salvar_cache_no_excel()
-    return "Presença registrada com sucesso."
+    return {
+        "erro": False,
+        "status": 201,
+        "mensagem": "Presença registrada com sucesso.",
+    }
