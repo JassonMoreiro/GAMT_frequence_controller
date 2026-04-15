@@ -2,10 +2,55 @@
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8" />
-  <title>Registro de Presença Junina</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Arraiá do GAMT - Registro de Presença</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/static/css/landing.css">
 </head>
 <body>
+
+  <!-- Decorative Pennant Banner -->
+  <div class="pennant-banner">
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+    <div class="pennant"></div>
+  </div>
+
+  <!-- Floating Particles -->
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+
   <div class="container">
     <div class="left-section">
       <img src="/static/img/relogio-junino.png" alt="Relógio Junino">
@@ -31,6 +76,13 @@
             <button type="submit">Enviar</button>
           </form>
           <p id="resultado"></p>
+          <img src="/static/img/arrow-right.png" class="arrow-back" onclick="previousSlide()" alt="Voltar">
+        </div>
+
+        <!-- Navigation Dots -->
+        <div class="nav-dots">
+          <button class="nav-dot active" onclick="goToSlide(0)" aria-label="QR Code"></button>
+          <button class="nav-dot" onclick="goToSlide(1)" aria-label="Formulário"></button>
         </div>
       </div>
     </div>

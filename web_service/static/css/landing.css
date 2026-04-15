@@ -1,73 +1,535 @@
+/* =============================================
+   Arraiá do GAMT - Landing Page Styles
+   Festa Junina Theme with Modern Effects
+   ============================================= */
+
+/* ---------- CSS Custom Properties ---------- */
+:root {
+  --gamt-orange: #ff8c00;
+  --gamt-orange-dark: #e07800;
+  --arrai-yellow: #fce656;
+  --arrai-yellow-glow: #fce65680;
+  --warm-bg: #fff8f0;
+  --card-bg: rgba(255, 255, 255, 0.92);
+  --card-border: rgba(252, 230, 86, 0.7);
+  --text-dark: #3a2a1a;
+  --text-medium: #6b5340;
+  --text-light: #a08670;
+  --success-bg: #d4edda;
+  --success-text: #155724;
+  --error-bg: #f8d7da;
+  --error-text: #721c24;
+  --shadow-soft: 0 8px 32px rgba(80, 40, 0, 0.12);
+  --shadow-strong: 0 20px 60px rgba(80, 40, 0, 0.25);
+  --radius-lg: 28px;
+  --radius-md: 14px;
+  --radius-sm: 10px;
+}
+
+/* ---------- Reset & Base ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
 body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #fff8f0;
+  margin: 0;
+  font-family: 'Inter', Arial, sans-serif;
+  background: linear-gradient(135deg, #fbe9d7 0%, #fff3e6 40%, #ffecd2 100%);
+  min-height: 100vh;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ---------- Animations ---------- */
+@keyframes floatUp {
+  0%   { transform: translateY(100vh) rotate(0deg) scale(0.5); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: 0.8; }
+  100% { transform: translateY(-10vh) rotate(720deg) scale(1); opacity: 0; }
+}
+
+@keyframes shimmer {
+  0%, 100% { opacity: 0.4; }
+  50%      { opacity: 1; }
+}
+
+@keyframes sway {
+  0%, 100% { transform: rotate(-3deg); }
+  50%      { transform: rotate(3deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(252, 230, 86, 0.3); }
+  50%      { box-shadow: 0 0 40px rgba(252, 230, 86, 0.6); }
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to   { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ---------- Pennant Banner (top decoration) ---------- */
+.pennant-banner {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  gap: 0;
+  pointer-events: none;
+  animation: sway 3s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.pennant {
+  width: 36px;
+  height: 48px;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  margin: 0 3px;
+  opacity: 0.85;
+  animation: shimmer 2.5s ease-in-out infinite;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+}
+
+.pennant:nth-child(odd)  { background: var(--gamt-orange); }
+.pennant:nth-child(even) { background: var(--arrai-yellow); }
+.pennant:nth-child(3n)   { background: #e05040; }
+.pennant:nth-child(5n)   { background: #5ca85c; }
+.pennant:nth-child(7n)   { background: #7b4fcf; }
+.pennant:nth-child(2n)   { animation-delay: 0.3s; }
+.pennant:nth-child(3n)   { animation-delay: 0.6s; }
+.pennant:nth-child(5n)   { animation-delay: 0.9s; }
+
+/* ---------- Floating Particles ---------- */
+.particle {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+  animation: floatUp linear infinite;
+}
+
+.particle:nth-child(1)  { width: 8px; height: 8px; background: var(--gamt-orange); left: 5%;  animation-duration: 12s; animation-delay: 0s; }
+.particle:nth-child(2)  { width: 6px; height: 6px; background: var(--arrai-yellow); left: 15%; animation-duration: 15s; animation-delay: 2s; }
+.particle:nth-child(3)  { width: 10px; height: 10px; background: #e05040; left: 25%;  animation-duration: 10s; animation-delay: 4s; }
+.particle:nth-child(4)  { width: 5px; height: 5px; background: #5ca85c; left: 35%;  animation-duration: 18s; animation-delay: 1s; }
+.particle:nth-child(5)  { width: 7px; height: 7px; background: var(--gamt-orange); left: 50%; animation-duration: 14s; animation-delay: 3s; }
+.particle:nth-child(6)  { width: 9px; height: 9px; background: var(--arrai-yellow); left: 65%; animation-duration: 11s; animation-delay: 5s; }
+.particle:nth-child(7)  { width: 6px; height: 6px; background: #7b4fcf; left: 75%; animation-duration: 16s; animation-delay: 0.5s; }
+.particle:nth-child(8)  { width: 8px; height: 8px; background: #e05040; left: 85%; animation-duration: 13s; animation-delay: 2.5s; }
+.particle:nth-child(9)  { width: 5px; height: 5px; background: #5ca85c; left: 92%; animation-duration: 17s; animation-delay: 4.5s; }
+.particle:nth-child(10) { width: 7px; height: 7px; background: var(--gamt-orange); left: 45%; animation-duration: 19s; animation-delay: 6s; }
+
+/* ---------- Main Layout ---------- */
+.container {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+  position: relative;
+  z-index: 2;
+}
+
+/* ---------- Left Section (Illustration) ---------- */
+.left-section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(160deg, #fbe9d7 0%, #f5d4b3 50%, #fbe9d7 100%);
+  background-size: 200% 200%;
+  animation: gradientShift 8s ease-in-out infinite;
+}
+
+.left-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(252, 230, 86, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(255, 140, 0, 0.15) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.left-section img {
+  width: 85%;
+  max-width: 420px;
+  filter: drop-shadow(0 12px 30px rgba(80, 40, 0, 0.2));
+  animation: slideInUp 1s ease-out 0.2s both;
+  transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+  z-index: 1;
+}
+
+.left-section img:hover {
+  transform: scale(1.04) rotate(-1deg);
+}
+
+/* ---------- Right Section (Carousel) ---------- */
+.right-section {
+  flex: 1;
+  padding: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.right-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(255, 140, 0, 0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+/* ---------- Carousel Card ---------- */
+.carousel {
+  width: 100%;
+  max-width: 420px;
+  background: var(--card-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 3px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  padding: 40px 35px;
+  position: relative;
+  animation: slideInUp 0.8s ease-out 0.4s both, pulseGlow 4s ease-in-out infinite;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.carousel::before {
+  content: "";
+  position: absolute;
+  top: -2px; left: -2px; right: -2px; bottom: -2px;
+  border-radius: calc(var(--radius-lg) + 2px);
+  background: linear-gradient(135deg, var(--arrai-yellow), var(--gamt-orange), var(--arrai-yellow));
+  background-size: 300% 300%;
+  animation: gradientShift 4s ease-in-out infinite;
+  z-index: -1;
+  opacity: 0.5;
+}
+
+.carousel:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-strong);
+}
+
+/* ---------- Slides ---------- */
+.slide {
+  display: none;
+  text-align: center;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.slide.active {
+  display: block;
+}
+
+/* ---------- Typography ---------- */
+.slide h2 {
+  font-family: 'Fredoka One', 'Arial Rounded MT Bold', cursive;
+  color: var(--gamt-orange);
+  font-size: 1.8rem;
+  margin: 0 0 8px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-shadow: 0 2px 4px rgba(255, 140, 0, 0.15);
+}
+
+.slide p {
+  color: var(--text-medium);
+  font-size: 0.95rem;
+  margin: 8px 0 16px 0;
+  line-height: 1.5;
+}
+
+/* ---------- QR Code Image ---------- */
+.qrcode-img {
+  width: 220px;
+  height: 220px;
+  border: 4px solid var(--arrai-yellow);
+  border-radius: var(--radius-md);
+  margin-bottom: 1rem;
+  box-shadow: 0 8px 24px rgba(252, 230, 86, 0.25);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  background: white;
+  padding: 8px;
+}
+
+.qrcode-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 12px 36px rgba(252, 230, 86, 0.4);
+}
+
+/* ---------- Arrow Navigation ---------- */
+.arrow {
+  width: 44px;
+  cursor: pointer;
+  margin-top: 1rem;
+  opacity: 0.6;
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.1));
+}
+
+.arrow:hover {
+  opacity: 1;
+  transform: translateX(6px) scale(1.15);
+}
+
+/* ---------- Navigation Dots ---------- */
+.nav-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.nav-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e0d0c0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  padding: 0;
+}
+
+.nav-dot.active {
+  background: var(--gamt-orange);
+  transform: scale(1.3);
+  box-shadow: 0 0 12px rgba(255, 140, 0, 0.4);
+}
+
+.nav-dot:hover {
+  background: var(--gamt-orange-dark);
+  transform: scale(1.2);
+}
+
+/* ---------- Form Styling ---------- */
+#form-cpf {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+input[type="text"],
+input[type="tel"] {
+  width: 85%;
+  padding: 16px 20px;
+  border: 3px solid #ede0d4;
+  border-radius: var(--radius-md);
+  font-size: 1.35rem;
+  text-align: center;
+  font-weight: 600;
+  color: var(--text-dark);
+  background: rgba(255, 255, 255, 0.8);
+  letter-spacing: 2px;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.2s ease;
+  outline: none;
+}
+
+input[type="text"]:focus,
+input[type="tel"]:focus {
+  border-color: var(--gamt-orange);
+  box-shadow: 0 0 0 4px rgba(255, 140, 0, 0.15), 0 4px 16px rgba(255, 140, 0, 0.1);
+  transform: scale(1.02);
+}
+
+input[type="text"]::placeholder,
+input[type="tel"]::placeholder {
+  color: #c8b8a8;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+input[type="hidden"] {
+  display: none;
+}
+
+/* ---------- Submit Button ---------- */
+#form-cpf button[type="submit"] {
+  width: 85%;
+  padding: 16px 24px;
+  background: linear-gradient(135deg, var(--gamt-orange), #ffaa33, var(--gamt-orange-dark));
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease-in-out infinite;
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: transform 0.2s ease, box-shadow 0.3s ease, filter 0.3s ease;
+  box-shadow: 0 6px 20px rgba(255, 140, 0, 0.35);
+  position: relative;
+  overflow: hidden;
+}
+
+#form-cpf button[type="submit"]::before {
+  content: "";
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+  transition: left 0.5s ease;
+}
+
+#form-cpf button[type="submit"]:hover::before {
+  left: 100%;
+}
+
+#form-cpf button[type="submit"]:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(255, 140, 0, 0.45);
+  filter: brightness(1.05);
+}
+
+#form-cpf button[type="submit"]:active {
+  transform: translateY(1px) scale(0.98);
+  box-shadow: 0 4px 12px rgba(255, 140, 0, 0.3);
+}
+
+#form-cpf button[type="submit"]:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ---------- Result Message ---------- */
+#resultado {
+  margin-top: 12px;
+  padding: 14px 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  animation: slideInUp 0.4s ease-out;
+  transition: all 0.3s ease;
+  min-height: 0;
+}
+
+#resultado:empty {
+  display: none;
+}
+
+/* ---------- Back Arrow ---------- */
+.arrow-back {
+  width: 36px;
+  cursor: pointer;
+  margin-top: 1rem;
+  opacity: 0.5;
+  transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform: scaleX(-1);
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.1));
+}
+
+.arrow-back:hover {
+  opacity: 1;
+  transform: scaleX(-1) translateX(6px) scale(1.15);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 768px) {
+  body {
+    overflow-y: auto;
   }
-  
+
   .container {
-    display: flex;
-    height: 100vh;
+    flex-direction: column;
+    min-height: auto;
   }
-  
+
   .left-section {
-    flex: 1;
-    background-color: #fbe9d7;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    min-height: 35vh;
+    padding: 2rem 1rem;
   }
-  
+
   .left-section img {
-    width: 90%;
-    max-width: 400px;
+    width: 65%;
+    max-width: 280px;
   }
-  
+
   .right-section {
-    flex: 1;
-    padding: 2rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    padding: 1.5rem 1rem 3rem;
   }
-  
+
   .carousel {
-    width: 100%;
-    position: relative;
+    padding: 30px 24px;
+    max-width: 100%;
   }
-  
-  .slide {
-    display: none;
-    text-align: center;
+
+  .slide h2 {
+    font-size: 1.5rem;
   }
-  
-  .slide.active {
-    display: block;
-  }
-  
+
   .qrcode-img {
-    width: 250px;
-    height: 250px;
-    margin-bottom: 1rem;
+    width: 180px;
+    height: 180px;
   }
-  
-  .arrow {
-    width: 40px;
-    cursor: pointer;
-    margin-top: 1rem;
+
+  input[type="text"],
+  input[type="tel"] {
+    width: 95%;
+    font-size: 1.15rem;
   }
-  
-  input, button {
-    width: 80%;
-    margin-top: 1rem;
-    padding: 0.8rem;
-    border-radius: 6px;
-    border: 1px solid #ccc;
-    font-size: 1rem;
+
+  #form-cpf button[type="submit"] {
+    width: 95%;
   }
-  
-  button {
-    background-color: #2e7d32;
-    color: white;
-    border: none;
+
+  .pennant-banner {
+    height: 40px;
   }
+
+  .pennant {
+    width: 24px;
+    height: 32px;
+    margin: 0 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .left-section {
+    min-height: 28vh;
+  }
+
+  .left-section img {
+    width: 55%;
+    max-width: 220px;
+  }
+
+  .carousel {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+
+  .slide h2 {
+    font-size: 1.3rem;
+  }
+
+  .qrcode-img {
+    width: 160px;
+    height: 160px;
+  }
+}
   
