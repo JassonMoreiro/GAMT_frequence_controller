@@ -6,6 +6,21 @@ function showSlide(index) {
   slides.forEach((slide, idx) => {
     slide.classList.toggle('active', idx === index);
   });
+  updateNavDots(index);
+}
+
+// Atualiza os dots de navegação
+function updateNavDots(index) {
+  const dots = document.querySelectorAll('.nav-dot');
+  dots.forEach((dot, idx) => {
+    dot.classList.toggle('active', idx === index);
+  });
+}
+
+// Navega diretamente para um slide específico
+function goToSlide(index) {
+  currentSlide = index;
+  showSlide(currentSlide);
 }
 
 // Avança slide para o próximo (substitui sua função original)
