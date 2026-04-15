@@ -813,7 +813,7 @@
 
           if (res.sucesso) {
             status.className = 'success';
-            status.innerHTML = res.mensagemPersonalizada + '<br>Horario: ' + res.hora;
+            status.textContent = res.mensagemPersonalizada + ' | Horario: ' + res.hora;
             document.getElementById('cpf').value = '';
             launchConfetti();
           } else {
