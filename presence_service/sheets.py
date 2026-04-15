@@ -1,10 +1,20 @@
 import openpyxl
 from datetime import datetime, timedelta
 import os
+import re
 
 ARQUIVO_PLANILHA = "presencas.xlsx"
 cache_registros = {}
 ultima_atualizacao = datetime.min
+
+_FORMULA_PREFIX = re.compile(r"^[=+\-@]")
+
+
+def _sanitize_cell(value: object) -> object:
+    """Prevent Excel formula injection by escaping dangerous prefixes."""
+    if isinstance(value, str) and _FORMULA_PREFIX.match(value):
+        return "'" + value
+    return value
 
 def inicializar_planilha():
     if not os.path.exists(ARQUIVO_PLANILHA):
@@ -34,7 +44,10 @@ def salvar_cache_no_excel():
     ws.title = "Presenças"
     ws.append(["CPF", "Data", "Horário Início 1", "Horário Término 1", "Horário Início 2", "Horário Término 2"])
     for (cpf, data), horarios in cache_registros.items():
-        ws.append([cpf, data] + list(horarios))
+        row = [_sanitize_cell(cpf), _sanitize_cell(data)] + [
+            _sanitize_cell(h) for h in horarios
+        ]
+        ws.append(row)
     wb.save(ARQUIVO_PLANILHA)
     wb.close()
 
